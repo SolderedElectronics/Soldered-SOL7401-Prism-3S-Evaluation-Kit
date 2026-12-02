@@ -1,0 +1,14 @@
+Project Outputs Generation Report
+---------------------------------
+Start Output Generation At 9:11:19 On 20.1.2026.
+
+Output: BOM
+Type  : BOM
+From  : Variant [[No Variations]] of Project [PRISM 3S EVK.PrjPcb]
+   Generated File[//soldered-my.sharepoint.com/personal/ivan_soldered_com/Documents/Vanjski projekti/PRISM 3S EVK/Hardware/PRISM 3S EVK/v2.0.0/PCBA/PRISM 3S EVK_BOM.xlsx]
+
+
+Files Generated   : 1
+Documents Printed : 0
+
+Finished Output Generation At 9:11:32 On 20.1.2026.

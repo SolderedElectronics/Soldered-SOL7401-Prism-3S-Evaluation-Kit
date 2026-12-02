@@ -1,0 +1,3 @@
+Record=TopLevelDocument|FileName=[ProjectName] SCH1.SchDoc|SheetNumber=1
+Record=NoMainPathDocument|SourceDocument=[ProjectName] SCH1.SchDoc|FileName=[ProjectName] SCH2.SchDoc|SheetNumber=2
+Record=NoMainPathDocument|SourceDocument=[ProjectName] SCH1.SchDoc|FileName=[ProjectName] SCH3.SchDoc|SheetNumber=3

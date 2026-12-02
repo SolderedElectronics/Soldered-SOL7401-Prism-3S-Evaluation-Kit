@@ -1,0 +1,13 @@
+Output: NC Drill Files
+Type  : NC Drill
+From  : PCB Document [PRISM 3S EVK Panel.PcbDoc]
+   Generated File[PRISM 3S EVK Panel.TXT]
+   Generated File[PRISM 3S EVK Panel-RectHoles.TXT]
+   Generated File[PRISM 3S EVK Panel.LDP]
+   Generated File[PRISM 3S EVK Panel.DRR]
+
+
+Files Generated   : 4
+Documents Printed : 0
+
+Finished Output Generation At 8:49:22 On 20.1.2026.

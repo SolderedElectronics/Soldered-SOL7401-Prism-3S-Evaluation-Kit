@@ -1,0 +1,603 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">20.1.2026.</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">9:09:22</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc" class="file"><acronym title="C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc">C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">81</td></tr>
+</table>
+</td>
+</table><a name="IDNSIV0NUZQIAFOWP3NUOMTBQ4JCTZ5AQ1BJOCFPI1CBIPSBQVSOFG"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDCM5H3V3V2ASYBKY5I1Z2GKSJBSBB22WTD2WKAOSFQ24TCHTXXPD">Clearance Constraint (Gap=0.127mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDCIQJMSW01QIYKKWFIBITCIGOXE1ZOB3TWTTRS0NSQLI25SJTPL1C">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXEVKENHDFOK2NUVKLYAUKCPZ0FJRD0CNVOHW4VKC4U21VGPZENSI">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID45QC3VBCSFAMLZSBMPT1NFLMRIIXL1ENGKOMQXOASDQIMMJDRJM">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID4W03VZOQTHPKF2ZGT1ITDUU2XJAU3BX5ZQ03ERFSJ0PMVYK31SHJ">Width Constraint (Min=0.127mm) (Max=2mm) (Preferred=0.254mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDJO5TBUODS1MIB2L3NUXB4KQ2DCTIQ5OSPAAOW4PKAOUFW1TJ5RNE">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDGO2APPMSEQ4QGXX3WJHX3ZGNGBZI1UJRSUGOGNC23LE30DI405FM">Hole Size Constraint (Min=0.2mm) (Max=6mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID0ILIT4SLECQWNQG0BLIJKTQGQNAMA1MDUYK1GCP1XSAQIKARZNZP">Hole To Hole Clearance (Gap=0.3mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDL0NZIZ4WUYMCFV42IJ3BQWAMLEGFTHFNH1MZ15JEXLPXG54YFVJK">Minimum Solder Mask Sliver (Gap=0.18mm) (All),(All)</a></td>
+<td class="column2">52</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDIIQ43AM2CEVTGDIOGDWDHKQARBHMFKBGHPAXK4KABIIN4CS1LO5O">Silk To Solder Mask (Clearance=0.1mm) (IsPad),(All)</a></td>
+<td class="column2">17</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDRXQ0GLRWWH3HHHCDA3UEZMOAMFAQIO3OWXJA0VHUDSBXIKB5FXC">Silk to Silk (Clearance=0.1mm) (All),(All)</a></td>
+<td class="column2">3</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDRGPEJBA4ESNDMUM1JCCYBFEZMJ2QFSXZSP0Q22GNKT5HFJEFR4QH">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5HWHTG5VEZKHIVQWANEB5W2Z2MQEM4YM3N4MEFEGPWHRUV5EBOFH">Board Clearance Constraint (Gap=0mm) (All)</a></td>
+<td class="column2">9</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDP2MOPZXTRRSWFAJQP5XXPF2LRLL5LBUVKSXZ4CE0DV0WA121W5WB">Room PRISM 3S EVK IST driver1 (Bounding Region = (34.5mm, 78.5mm, 61mm, 116.5mm) (InComponentClass('PRISM 3S EVK IST driver1'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID4EMCCBFTIG4MLQW5TI14I1D3IFYGR3AZ43MTKQJDN3CMBSNTXAUN">Room PRISM 3S EVK IST driver2 (Bounding Region = (61mm, 72mm, 87.7mm, 109mm) (InComponentClass('PRISM 3S EVK IST driver2'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDNESNCINA2U1QJUN4MATU3300HGQMKSNPIYOLHRGE5EZH0T1XFG5E">Room PRISM 3S EVK IST driver3 (Bounding Region = (88.2mm, 72.04mm, 114.3mm, 108.94mm) (InComponentClass('PRISM 3S EVK IST driver3'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDYD4CDOEPBLQMK4JJMFLLGVPD4DH2WHBK5UOFPMKUBGLHMKHCTVYO">Room PRISM 3S EVK IST driver4 (Bounding Region = (115.2mm, 72.04mm, 141.3mm, 108.94mm) (InComponentClass('PRISM 3S EVK IST driver4'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDD10UNOZTEGAQEDSVRZC10WVOWJ4L1ES01M4GPVGZTR1WQY3ZGPRF">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">81</td>
+</tr>
+</table><br><a name="IDL0NZIZ4WUYMCFV42IJ3BQWAMLEGFTHFNH1MZ15JEXLPXG54YFVJK"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=0.18mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2633.627mil|Location2.X=2641.964mil|Location1.Y=2054.887mil|Location2.Y=2063.223mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2633.627mil|Location2.X=2641.964mil|Location1.Y=2054.887mil|Location2.Y=2063.223mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.1mm &lt; 0.18mm) Between Pad C167-2(32.95mm,19.1mm) on Top Layer And Via (33mm,18mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.1mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2573.588mil|Location2.X=2581.924mil|Location1.Y=2228.115mil|Location2.Y=2236.452mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2573.588mil|Location2.X=2581.924mil|Location1.Y=2228.115mil|Location2.Y=2236.452mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.15mm &lt; 0.18mm) Between Pad C43-2(31.9mm,22.66mm) on Top Layer And Via (31.2mm,22.7mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.15mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4552.918mil|Location2.X=4561.255mil|Location1.Y=4729.69mil|Location2.Y=4738.026mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4552.918mil|Location2.X=4561.255mil|Location1.Y=4729.69mil|Location2.Y=4738.026mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.17999mm (7.0861mil) &lt; 0.18mm (7.0866mil)) Between Pad Q6-D1(82.75mm,86.725mm) on Top Layer And Pad Q6-G1(81.775mm,85.875mm) on Top Layer [Top Solder] Mask Sliver [0.18mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4567.289mil|Location2.X=4575.626mil|Location1.Y=4729.69mil|Location2.Y=4738.026mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4567.289mil|Location2.X=4575.626mil|Location1.Y=4729.69mil|Location2.Y=4738.026mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.17999mm (7.0861mil) &lt; 0.18mm (7.0866mil)) Between Pad Q6-D1(82.75mm,86.725mm) on Top Layer And Pad Q6-S1(83.075mm,85.875mm) on Top Layer [Top Solder] Mask Sliver [0.18mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4545.635mil|Location2.X=4553.971mil|Location1.Y=4809.218mil|Location2.Y=4817.555mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4545.635mil|Location2.X=4553.971mil|Location1.Y=4809.218mil|Location2.Y=4817.555mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.17999mm (7.0861mil) &lt; 0.18mm (7.0866mil)) Between Pad Q6-D2(82.75mm,87.775mm) on Top Layer And Pad Q6-G2(81.775mm,88.625mm) on Top Layer [Top Solder] Mask Sliver [0.18mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4567.289mil|Location2.X=4575.626mil|Location1.Y=4809.218mil|Location2.Y=4817.555mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4567.289mil|Location2.X=4575.626mil|Location1.Y=4809.218mil|Location2.Y=4817.555mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.17999mm (7.0861mil) &lt; 0.18mm (7.0866mil)) Between Pad Q6-D2(82.75mm,87.775mm) on Top Layer And Pad Q6-S2(83.075mm,88.625mm) on Top Layer [Top Solder] Mask Sliver [0.18mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4564.73mil|Location2.X=4573.066mil|Location1.Y=4726.147mil|Location2.Y=4734.483mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4564.73mil|Location2.X=4573.066mil|Location1.Y=4726.147mil|Location2.Y=4734.483mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.13mm &lt; 0.18mm) Between Pad Q6-G1(81.775mm,85.875mm) on Top Layer And Pad Q6-S1(83.075mm,85.875mm) on Top Layer [Top Solder] Mask Sliver [0.13mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4564.73mil|Location2.X=4573.066mil|Location1.Y=4834.415mil|Location2.Y=4842.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4564.73mil|Location2.X=4573.066mil|Location1.Y=4834.415mil|Location2.Y=4842.751mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.13mm &lt; 0.18mm) Between Pad Q6-G2(81.775mm,88.625mm) on Top Layer And Pad Q6-S2(83.075mm,88.625mm) on Top Layer [Top Solder] Mask Sliver [0.13mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4454.371mil|Location2.X=4462.891mil|Location1.Y=2947.474mil|Location2.Y=2956.433mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4454.371mil|Location2.X=4462.891mil|Location1.Y=2947.474mil|Location2.Y=2956.433mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.12mm &lt; 0.18mm) Between Pad R85-2(78.85mm,40.6mm) on Top Layer And Via (79.45mm,41.15mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.12mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2724.178mil|Location2.X=2732.515mil|Location1.Y=2719.257mil|Location2.Y=2727.593mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2724.178mil|Location2.X=2732.515mil|Location1.Y=2719.257mil|Location2.Y=2727.593mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.15mm &lt; 0.18mm) Between Pad R86-1(35.35mm,35.6mm) on Top Layer And Via (35.3mm,34.9mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.15mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2302.918mil|Location2.X=2311.255mil|Location1.Y=1660.202mil|Location2.Y=1668.539mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2302.918mil|Location2.X=2311.255mil|Location1.Y=1660.202mil|Location2.Y=1668.539mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.05mm &lt; 0.18mm) Between Pad R9-1(24.55mm,7.9mm) on Top Layer And Via (24.6mm,8.5mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.05mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1774.867mil|Location2.X=1783.204mil|Location1.Y=3766.501mil|Location2.Y=3774.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1774.867mil|Location2.X=1783.204mil|Location1.Y=3766.501mil|Location2.Y=3774.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U11-1(11.4mm,61.775mm) on Top Layer And Pad U11-104(10.975mm,61.8mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1791.599mil|Location2.X=1799.936mil|Location1.Y=3766.501mil|Location2.Y=3774.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1791.599mil|Location2.X=1799.936mil|Location1.Y=3766.501mil|Location2.Y=3774.838mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U11-1(11.4mm,61.775mm) on Top Layer And Pad U11-2(11.8mm,61.775mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1877.229mil|Location2.X=1885.566mil|Location1.Y=3784.218mil|Location2.Y=3792.554mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1877.229mil|Location2.X=1885.566mil|Location1.Y=3784.218mil|Location2.Y=3792.554mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U11-11(13.6mm,62.225mm) on Top Layer And Pad U11-13(14mm,62.225mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1893.962mil|Location2.X=1902.298mil|Location1.Y=3784.218mil|Location2.Y=3792.554mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1893.962mil|Location2.X=1902.298mil|Location1.Y=3784.218mil|Location2.Y=3792.554mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U11-13(14mm,62.225mm) on Top Layer And Pad U11-15(14.4mm,62.225mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1986.974mil|Location2.X=1995.31mil|Location1.Y=3877.229mil|Location2.Y=3885.566mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1986.974mil|Location2.X=1995.31mil|Location1.Y=3877.229mil|Location2.Y=3885.566mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U11-37(16.575mm,64.4mm) on Top Layer And Pad U11-39(16.575mm,64.8mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1986.974mil|Location2.X=1995.31mil|Location1.Y=3893.962mil|Location2.Y=3902.298mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1986.974mil|Location2.X=1995.31mil|Location1.Y=3893.962mil|Location2.Y=3902.298mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U11-39(16.575mm,64.8mm) on Top Layer And Pad U11-41(16.575mm,65.2mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1893.962mil|Location2.X=1902.298mil|Location1.Y=3986.974mil|Location2.Y=3995.31mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1893.962mil|Location2.X=1902.298mil|Location1.Y=3986.974mil|Location2.Y=3995.31mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U11-63(14.4mm,67.375mm) on Top Layer And Pad U11-65(14mm,67.375mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1877.229mil|Location2.X=1885.566mil|Location1.Y=3986.974mil|Location2.Y=3995.31mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1877.229mil|Location2.X=1885.566mil|Location1.Y=3986.974mil|Location2.Y=3995.31mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U11-65(14mm,67.375mm) on Top Layer And Pad U11-67(13.6mm,67.375mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1784.217mil|Location2.X=1792.554mil|Location1.Y=3893.962mil|Location2.Y=3902.298mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1784.217mil|Location2.X=1792.554mil|Location1.Y=3893.962mil|Location2.Y=3902.298mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U11-89(11.425mm,65.2mm) on Top Layer And Pad U11-91(11.425mm,64.8mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1784.217mil|Location2.X=1792.554mil|Location1.Y=3877.229mil|Location2.Y=3885.566mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1784.217mil|Location2.X=1792.554mil|Location1.Y=3877.229mil|Location2.Y=3885.566mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U11-91(11.425mm,64.8mm) on Top Layer And Pad U11-93(11.425mm,64.4mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2818.175mil|Location2.X=2826.512mil|Location1.Y=3488.548mil|Location2.Y=3496.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2818.175mil|Location2.X=2826.512mil|Location1.Y=3488.548mil|Location2.Y=3496.885mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U12-1(37.9mm,54.715mm) on Top Layer And Pad U12-104(37.475mm,54.74mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2834.907mil|Location2.X=2843.244mil|Location1.Y=3488.548mil|Location2.Y=3496.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2834.907mil|Location2.X=2843.244mil|Location1.Y=3488.548mil|Location2.Y=3496.885mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U12-1(37.9mm,54.715mm) on Top Layer And Pad U12-2(38.3mm,54.715mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2920.537mil|Location2.X=2928.874mil|Location1.Y=3506.265mil|Location2.Y=3514.601mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2920.537mil|Location2.X=2928.874mil|Location1.Y=3506.265mil|Location2.Y=3514.601mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U12-11(40.1mm,55.165mm) on Top Layer And Pad U12-13(40.5mm,55.165mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2937.27mil|Location2.X=2945.606mil|Location1.Y=3506.265mil|Location2.Y=3514.601mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2937.27mil|Location2.X=2945.606mil|Location1.Y=3506.265mil|Location2.Y=3514.601mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U12-13(40.5mm,55.165mm) on Top Layer And Pad U12-15(40.9mm,55.165mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3030.282mil|Location2.X=3038.618mil|Location1.Y=3599.276mil|Location2.Y=3607.613mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3030.282mil|Location2.X=3038.618mil|Location1.Y=3599.276mil|Location2.Y=3607.613mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U12-37(43.075mm,57.34mm) on Top Layer And Pad U12-39(43.075mm,57.74mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3030.282mil|Location2.X=3038.618mil|Location1.Y=3616.009mil|Location2.Y=3624.345mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3030.282mil|Location2.X=3038.618mil|Location1.Y=3616.009mil|Location2.Y=3624.345mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U12-39(43.075mm,57.74mm) on Top Layer And Pad U12-41(43.075mm,58.14mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2937.27mil|Location2.X=2945.606mil|Location1.Y=3709.021mil|Location2.Y=3717.357mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2937.27mil|Location2.X=2945.606mil|Location1.Y=3709.021mil|Location2.Y=3717.357mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U12-63(40.9mm,60.315mm) on Top Layer And Pad U12-65(40.5mm,60.315mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2920.537mil|Location2.X=2928.874mil|Location1.Y=3709.021mil|Location2.Y=3717.357mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2920.537mil|Location2.X=2928.874mil|Location1.Y=3709.021mil|Location2.Y=3717.357mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U12-65(40.5mm,60.315mm) on Top Layer And Pad U12-67(40.1mm,60.315mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2827.526mil|Location2.X=2835.862mil|Location1.Y=3616.009mil|Location2.Y=3624.345mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2827.526mil|Location2.X=2835.862mil|Location1.Y=3616.009mil|Location2.Y=3624.345mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U12-89(37.925mm,58.14mm) on Top Layer And Pad U12-91(37.925mm,57.74mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2827.526mil|Location2.X=2835.862mil|Location1.Y=3599.276mil|Location2.Y=3607.613mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2827.526mil|Location2.X=2835.862mil|Location1.Y=3599.276mil|Location2.Y=3607.613mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U12-91(37.925mm,57.74mm) on Top Layer And Pad U12-93(37.925mm,57.34mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3881.168mil|Location2.X=3889.504mil|Location1.Y=3488.548mil|Location2.Y=3496.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3881.168mil|Location2.X=3889.504mil|Location1.Y=3488.548mil|Location2.Y=3496.885mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U13-1(64.9mm,54.715mm) on Top Layer And Pad U13-104(64.475mm,54.74mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3897.9mil|Location2.X=3906.236mil|Location1.Y=3488.548mil|Location2.Y=3496.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3897.9mil|Location2.X=3906.236mil|Location1.Y=3488.548mil|Location2.Y=3496.885mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U13-1(64.9mm,54.715mm) on Top Layer And Pad U13-2(65.3mm,54.715mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3983.53mil|Location2.X=3991.866mil|Location1.Y=3506.265mil|Location2.Y=3514.601mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3983.53mil|Location2.X=3991.866mil|Location1.Y=3506.265mil|Location2.Y=3514.601mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U13-11(67.1mm,55.165mm) on Top Layer And Pad U13-13(67.5mm,55.165mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.262mil|Location2.X=4008.599mil|Location1.Y=3506.265mil|Location2.Y=3514.601mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.262mil|Location2.X=4008.599mil|Location1.Y=3506.265mil|Location2.Y=3514.601mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U13-13(67.5mm,55.165mm) on Top Layer And Pad U13-15(67.9mm,55.165mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4093.274mil|Location2.X=4101.61mil|Location1.Y=3599.276mil|Location2.Y=3607.613mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4093.274mil|Location2.X=4101.61mil|Location1.Y=3599.276mil|Location2.Y=3607.613mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U13-37(70.075mm,57.34mm) on Top Layer And Pad U13-39(70.075mm,57.74mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4093.274mil|Location2.X=4101.61mil|Location1.Y=3616.009mil|Location2.Y=3624.345mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4093.274mil|Location2.X=4101.61mil|Location1.Y=3616.009mil|Location2.Y=3624.345mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U13-39(70.075mm,57.74mm) on Top Layer And Pad U13-41(70.075mm,58.14mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.262mil|Location2.X=4008.599mil|Location1.Y=3709.021mil|Location2.Y=3717.357mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4000.262mil|Location2.X=4008.599mil|Location1.Y=3709.021mil|Location2.Y=3717.357mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U13-63(67.9mm,60.315mm) on Top Layer And Pad U13-65(67.5mm,60.315mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3983.53mil|Location2.X=3991.866mil|Location1.Y=3709.021mil|Location2.Y=3717.357mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3983.53mil|Location2.X=3991.866mil|Location1.Y=3709.021mil|Location2.Y=3717.357mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U13-65(67.5mm,60.315mm) on Top Layer And Pad U13-67(67.1mm,60.315mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3890.518mil|Location2.X=3898.854mil|Location1.Y=3616.009mil|Location2.Y=3624.345mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3890.518mil|Location2.X=3898.854mil|Location1.Y=3616.009mil|Location2.Y=3624.345mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U13-89(64.925mm,58.14mm) on Top Layer And Pad U13-91(64.925mm,57.74mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3890.518mil|Location2.X=3898.854mil|Location1.Y=3599.276mil|Location2.Y=3607.613mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3890.518mil|Location2.X=3898.854mil|Location1.Y=3599.276mil|Location2.Y=3607.613mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U13-91(64.925mm,57.74mm) on Top Layer And Pad U13-93(64.925mm,57.34mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4944.16mil|Location2.X=4952.496mil|Location1.Y=3488.548mil|Location2.Y=3496.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4944.16mil|Location2.X=4952.496mil|Location1.Y=3488.548mil|Location2.Y=3496.885mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U14-1(91.9mm,54.715mm) on Top Layer And Pad U14-104(91.475mm,54.74mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4960.892mil|Location2.X=4969.229mil|Location1.Y=3488.548mil|Location2.Y=3496.885mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4960.892mil|Location2.X=4969.229mil|Location1.Y=3488.548mil|Location2.Y=3496.885mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U14-1(91.9mm,54.715mm) on Top Layer And Pad U14-2(92.3mm,54.715mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5046.522mil|Location2.X=5054.859mil|Location1.Y=3506.265mil|Location2.Y=3514.601mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5046.522mil|Location2.X=5054.859mil|Location1.Y=3506.265mil|Location2.Y=3514.601mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U14-11(94.1mm,55.165mm) on Top Layer And Pad U14-13(94.5mm,55.165mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5063.254mil|Location2.X=5071.591mil|Location1.Y=3506.265mil|Location2.Y=3514.601mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5063.254mil|Location2.X=5071.591mil|Location1.Y=3506.265mil|Location2.Y=3514.601mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U14-13(94.5mm,55.165mm) on Top Layer And Pad U14-15(94.9mm,55.165mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5156.266mil|Location2.X=5164.603mil|Location1.Y=3599.276mil|Location2.Y=3607.613mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5156.266mil|Location2.X=5164.603mil|Location1.Y=3599.276mil|Location2.Y=3607.613mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U14-37(97.075mm,57.34mm) on Top Layer And Pad U14-39(97.075mm,57.74mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5156.266mil|Location2.X=5164.603mil|Location1.Y=3616.009mil|Location2.Y=3624.345mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5156.266mil|Location2.X=5164.603mil|Location1.Y=3616.009mil|Location2.Y=3624.345mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U14-39(97.075mm,57.74mm) on Top Layer And Pad U14-41(97.075mm,58.14mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5063.254mil|Location2.X=5071.591mil|Location1.Y=3709.021mil|Location2.Y=3717.357mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5063.254mil|Location2.X=5071.591mil|Location1.Y=3709.021mil|Location2.Y=3717.357mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U14-63(94.9mm,60.315mm) on Top Layer And Pad U14-65(94.5mm,60.315mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5046.522mil|Location2.X=5054.859mil|Location1.Y=3709.021mil|Location2.Y=3717.357mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5046.522mil|Location2.X=5054.859mil|Location1.Y=3709.021mil|Location2.Y=3717.357mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U14-65(94.5mm,60.315mm) on Top Layer And Pad U14-67(94.1mm,60.315mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4953.51mil|Location2.X=4961.847mil|Location1.Y=3616.009mil|Location2.Y=3624.345mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4953.51mil|Location2.X=4961.847mil|Location1.Y=3616.009mil|Location2.Y=3624.345mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U14-89(91.925mm,58.14mm) on Top Layer And Pad U14-91(91.925mm,57.74mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4953.51mil|Location2.X=4961.847mil|Location1.Y=3599.276mil|Location2.Y=3607.613mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4953.51mil|Location2.X=4961.847mil|Location1.Y=3599.276mil|Location2.Y=3607.613mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.175mm &lt; 0.18mm) Between Pad U14-91(91.925mm,57.74mm) on Top Layer And Pad U14-93(91.925mm,57.34mm) on Top Layer [Top Solder] Mask Sliver [0.175mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2495.832mil|Location2.X=2504.168mil|Location1.Y=2527.328mil|Location2.Y=2535.664mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2495.832mil|Location2.X=2504.168mil|Location1.Y=2527.328mil|Location2.Y=2535.664mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.1mm &lt; 0.18mm) Between Pad U15-1(29.65mm,30.8mm) on Top Layer And Via (29.5mm,30mm) from Top Layer to Bottom Layer [Top Solder] Mask Sliver [0.1mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDIIQ43AM2CEVTGDIOGDWDHKQARBHMFKBGHPAXK4KABIIN4CS1LO5O"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.1mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2455.415mil|Location2.X=2460.602mil|Location1.Y=1568.282mil|Location2.Y=1573.468mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2455.415mil|Location2.X=2460.602mil|Location1.Y=1568.282mil|Location2.Y=1573.468mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0mm &lt; 0.1mm) Between Pad C164-2(28.2mm,5.1mm) on Top Layer And Text "C164" (29.1mm,6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2465.91mil|Location2.X=2471.097mil|Location1.Y=1686.768mil|Location2.Y=1691.955mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2465.91mil|Location2.X=2471.097mil|Location1.Y=1686.768mil|Location2.Y=1691.955mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.02mm &lt; 0.1mm) Between Pad C27-2(28.7mm,9.24mm) on Top Layer And Text "C164" (29.1mm,6mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.02mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2607.321mil|Location2.X=2612.508mil|Location1.Y=2204.493mil|Location2.Y=2209.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2607.321mil|Location2.X=2612.508mil|Location1.Y=2204.493mil|Location2.Y=2209.68mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.084mm &lt; 0.1mm) Between Pad C43-1(31.9mm,21.74mm) on Top Layer And Text "C43" (32.434mm,21.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.084mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2607.321mil|Location2.X=2612.508mil|Location1.Y=2216.563mil|Location2.Y=2221.75mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2607.321mil|Location2.X=2612.508mil|Location1.Y=2216.563mil|Location2.Y=2221.75mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.084mm &lt; 0.1mm) Between Pad C43-2(31.9mm,22.66mm) on Top Layer And Text "C43" (32.434mm,21.7mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.084mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3095.485mil|Location2.X=3102.597mil|Location1.Y=2567.141mil|Location2.Y=2574.008mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3095.485mil|Location2.X=3102.597mil|Location1.Y=2567.141mil|Location2.Y=2574.008mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.092mm &lt; 0.1mm) Between Pad C6-1(45.04mm,31.7mm) on Top Layer And Text "C14" (45mm,29.2mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.092mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2929.151mil|Location2.X=2934.338mil|Location1.Y=3985.855mil|Location2.Y=3991.042mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2929.151mil|Location2.X=2934.338mil|Location1.Y=3985.855mil|Location2.Y=3991.042mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.067mm &lt; 0.1mm) Between Pad C98-2(41.15mm,67.54mm) on Top Layer And Text "TP103" (36.734mm,66.64mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.067mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2805.809mil|Location2.X=2810.996mil|Location1.Y=3311.357mil|Location2.Y=3316.544mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2805.809mil|Location2.X=2810.996mil|Location1.Y=3311.357mil|Location2.Y=3316.544mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.069mm &lt; 0.1mm) Between Pad D17-2(37.1mm,49.14mm) on Top Layer And Text "C89" (38mm,50.309mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.069mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3872.081mil|Location2.X=3877.268mil|Location1.Y=3310.373mil|Location2.Y=3315.56mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3872.081mil|Location2.X=3877.268mil|Location1.Y=3310.373mil|Location2.Y=3315.56mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.019mm &lt; 0.1mm) Between Pad D21-2(64.1mm,49.14mm) on Top Layer And Text "C117" (65mm,50.259mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.019mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4934.089mil|Location2.X=4939.276mil|Location1.Y=3310.702mil|Location2.Y=3315.889mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4934.089mil|Location2.X=4939.276mil|Location1.Y=3310.702mil|Location2.Y=3315.889mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.035mm &lt; 0.1mm) Between Pad D25-2(91.1mm,49.14mm) on Top Layer And Text "C145" (91.975mm,50.275mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.035mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2174.177mil|Location2.X=2179.365mil|Location1.Y=2375.358mil|Location2.Y=2380.546mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2174.177mil|Location2.X=2179.365mil|Location1.Y=2375.358mil|Location2.Y=2380.546mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.08mm &lt; 0.1mm) Between Pad U9-1(21.45mm,26.5mm) on Top Layer And Track (20.7mm,26.4mm)(21.2mm,26.4mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.08mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2174.177mil|Location2.X=2179.365mil|Location1.Y=2493.47mil|Location2.Y=2498.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2174.177mil|Location2.X=2179.365mil|Location1.Y=2493.47mil|Location2.Y=2498.657mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.08mm &lt; 0.1mm) Between Pad U9-12(21.45mm,29.3mm) on Top Layer And Track (20.7mm,29.4mm)(21.2mm,29.4mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.08mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2150.95mil|Location2.X=2156.137mil|Location1.Y=2470.241mil|Location2.Y=2475.428mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2150.95mil|Location2.X=2156.137mil|Location1.Y=2470.241mil|Location2.Y=2475.428mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.08mm &lt; 0.1mm) Between Pad U9-13(20.8mm,28.65mm) on Top Layer And Track (20.7mm,28.9mm)(20.7mm,29.4mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.08mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2150.95mil|Location2.X=2156.137mil|Location1.Y=2398.588mil|Location2.Y=2403.774mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2150.95mil|Location2.X=2156.137mil|Location1.Y=2398.588mil|Location2.Y=2403.774mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.08mm &lt; 0.1mm) Between Pad U9-16(20.8mm,27.15mm) on Top Layer And Track (20.7mm,26.4mm)(20.7mm,26.9mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.08mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2245.831mil|Location2.X=2251.018mil|Location1.Y=2375.358mil|Location2.Y=2380.546mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2245.831mil|Location2.X=2251.018mil|Location1.Y=2375.358mil|Location2.Y=2380.546mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.08mm &lt; 0.1mm) Between Pad U9-4(22.95mm,26.5mm) on Top Layer And Track (23.2mm,26.4mm)(23.7mm,26.4mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.08mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2269.061mil|Location2.X=2274.247mil|Location1.Y=2398.588mil|Location2.Y=2403.774mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2269.061mil|Location2.X=2274.247mil|Location1.Y=2398.588mil|Location2.Y=2403.774mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.08mm &lt; 0.1mm) Between Pad U9-5(23.6mm,27.15mm) on Top Layer And Track (23.7mm,26.4mm)(23.7mm,26.9mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.08mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2269.061mil|Location2.X=2274.247mil|Location1.Y=2470.241mil|Location2.Y=2475.428mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2269.061mil|Location2.X=2274.247mil|Location1.Y=2470.241mil|Location2.Y=2475.428mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.08mm &lt; 0.1mm) Between Pad U9-8(23.6mm,28.65mm) on Top Layer And Track (23.7mm,28.9mm)(23.7mm,29.4mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.08mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2245.831mil|Location2.X=2251.018mil|Location1.Y=2493.47mil|Location2.Y=2498.657mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2245.831mil|Location2.X=2251.018mil|Location1.Y=2493.47mil|Location2.Y=2498.657mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.08mm &lt; 0.1mm) Between Pad U9-9(22.95mm,29.3mm) on Top Layer And Track (23.2mm,29.4mm)(23.7mm,29.4mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.08mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDRXQ0GLRWWH3HHHCDA3UEZMOAMFAQIO3OWXJA0VHUDSBXIKB5FXC"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.1mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4938.95mil|Location2.X=4946.138mil|Location1.Y=3455.67mil|Location2.Y=3462.52mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4938.95mil|Location2.X=4946.138mil|Location1.Y=3455.67mil|Location2.Y=3462.52mil|Absolute=True">Silk To Silk Clearance Constraint: (0.008mm &lt; 0.1mm) Between Arc (91.4mm,54.04mm) on Top Overlay And Text "C161" (91.434mm,52.95mm) on Top Overlay Silk Text to Silk Clearance [0.008mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3867.49mil|Location2.X=3872.677mil|Location1.Y=3410.624mil|Location2.Y=3415.811mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3867.49mil|Location2.X=3872.677mil|Location1.Y=3410.624mil|Location2.Y=3415.811mil|Absolute=True">Silk To Silk Clearance Constraint: (0.009mm &lt; 0.1mm) Between Text "C117" (65mm,50.259mm) on Top Overlay And Text "C133" (64.1mm,52.8mm) on Top Overlay Silk Text to Silk Clearance [0.009mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4943.273mil|Location2.X=4948.46mil|Location1.Y=3416.201mil|Location2.Y=3421.388mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4943.273mil|Location2.X=4948.46mil|Location1.Y=3416.201mil|Location2.Y=3421.388mil|Absolute=True">Silk To Silk Clearance Constraint: (0.026mm &lt; 0.1mm) Between Text "C145" (91.975mm,50.275mm) on Top Overlay And Text "C161" (91.434mm,52.95mm) on Top Overlay Silk Text to Silk Clearance [0.026mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID5HWHTG5VEZKHIVQWANEB5W2Z2MQEM4YM3N4MEFEGPWHRUV5EBOFH"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Board Clearance Constraint (Gap=0mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2397.031mil|Location2.X=2406.155mil|Location1.Y=1336.976mil|Location2.Y=1346.1mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2397.031mil|Location2.X=2406.155mil|Location1.Y=1336.976mil|Location2.Y=1346.1mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.15mm &lt; 0.2mm) Between Board Edge And Text "C163" (27.2mm,0.35mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2318.268mil|Location2.X=2327.392mil|Location1.Y=1334.683mil|Location2.Y=1343.807mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2318.268mil|Location2.X=2327.392mil|Location1.Y=1334.683mil|Location2.Y=1343.807mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.034mm &lt; 0.2mm) Between Board Edge And Text "C25" (24.8mm,0.234mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1332.052mil|Location2.X=1349.05mil|Location1.Y=1979.691mil|Location2.Y=1996.689mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1332.052mil|Location2.X=1349.05mil|Location1.Y=1979.691mil|Location2.Y=1996.689mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.1mm &lt; 0.4mm) Between Board Edge And Track (0.15mm,16.5mm)(1.5mm,16.5mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1332.052mil|Location2.X=1349.05mil|Location1.Y=1625.359mil|Location2.Y=1642.357mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1332.052mil|Location2.X=1349.05mil|Location1.Y=1625.359mil|Location2.Y=1642.357mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.1mm &lt; 0.4mm) Between Board Edge And Track (0.15mm,7.5mm)(0.15mm,16.5mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1332.052mil|Location2.X=1349.05mil|Location1.Y=1625.359mil|Location2.Y=1642.357mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1332.052mil|Location2.X=1349.05mil|Location1.Y=1625.359mil|Location2.Y=1642.357mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.1mm &lt; 0.4mm) Between Board Edge And Track (0.15mm,7.5mm)(1.5mm,7.5mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1336.973mil|Location2.X=1353.971mil|Location1.Y=2652.919mil|Location2.Y=2669.917mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1336.973mil|Location2.X=1353.971mil|Location1.Y=2652.919mil|Location2.Y=2669.917mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.35mm &lt; 0.4mm) Between Board Edge And Track (0.4mm,33.6mm)(0.4mm,38.4mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4582.053mil|Location2.X=4599.051mil|Location1.Y=1333.036mil|Location2.Y=1350.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4582.053mil|Location2.X=4599.051mil|Location1.Y=1333.036mil|Location2.Y=1350.034mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.15mm &lt; 0.4mm) Between Board Edge And Track (82.6mm,0.2mm)(82.6mm,3.3mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4582.053mil|Location2.X=4599.051mil|Location1.Y=1333.036mil|Location2.Y=1350.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4582.053mil|Location2.X=4599.051mil|Location1.Y=1333.036mil|Location2.Y=1350.034mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.15mm &lt; 0.4mm) Between Board Edge And Track (82.6mm,0.2mm)(97.4mm,0.2mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5164.729mil|Location2.X=5181.727mil|Location1.Y=1333.036mil|Location2.Y=1350.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5164.729mil|Location2.X=5181.727mil|Location1.Y=1333.036mil|Location2.Y=1350.034mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.15mm &lt; 0.4mm) Between Board Edge And Track (97.4mm,0.2mm)(97.4mm,3.3mm) on Top Overlay </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

@@ -1,0 +1,3 @@
+Layer Pairs Export File for PCB: C:\Users\IvanFadiga\OneDrive - SOLDERED ELECTRONICS D.O.O\Vanjski projekti\PRISM 3S EVK\Hardware\PRISM 3S EVK\v2.0.0\CAD\PRISM 3S EVK Panel.PcbDoc
+LayersSetName=Top_Bot_Thru_Holes|DrillFile=prism 3s evk panel.txt|DrillLayers=gtl,g1,g2,gbl
+LayersSetName=Top_Bot_Rect_Holes|DrillFile=prism 3s evk panel-rectholes.txt|DrillLayers=gtl,g1,g2,gbl

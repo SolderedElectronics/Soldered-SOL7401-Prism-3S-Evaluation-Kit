@@ -1,0 +1,25 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: PRISM 3S EVK Panel.PcbDoc   20.1.2026.  8:49:22
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII RoundHoles File : PRISM 3S EVK Panel.TXT
+ASCII RectHoles File : PRISM 3S EVK Panel-RectHoles.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      0.2mm (8mil)                                              Round             419       PTH        1448.94mm (57.04inch)
+T2      0.3mm (12mil)                                             Round             1077      PTH        2917.59mm (114.87inch)
+T3      0.6mm (24mil)                                             Rectangle         4         PTH        38.29mm (1.51inch)
+T4      0.9mm (35mil)                                             Round             4         PTH        61.17mm (2.41inch)
+T5      1mm (39mil)                                               Round             18        PTH        510.97mm (20.12inch)
+T6      1.5mm (59mil)                                             Round             8         PTH        23.16mm (0.91inch)
+T7      1.6mm (63mil)                                             Round             1         PTH        0.00mm (0.00inch)
+T8      2.2mm (87mil)                                             Round             1         PTH        0.00mm (0.00inch)
+T9      2.6mm (102mil)                                            Round             1         PTH        0.00mm (0.00inch)
+T10     0.65mm (26mil)                                            Round             2         NPTH       5.77mm (0.23inch)
+T11     3.2mm (126mil)                                            Round             4         NPTH       341.69mm (13.45inch)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              1539
+
+Total Processing Time (hh:mm:ss) : 00:00:00
