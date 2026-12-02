@@ -1,0 +1,23 @@
+.vscode/
+build/
+Build/
+.DS_Store
+History/
+
+# STM32CubeIDE build output
+Debug/
+Release/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+
+# Office lock files
+~$*
