@@ -103,11 +103,14 @@ Soldered-SOL7401-Prism-3S-Evaluation-Kit/
 ```
 
 ## Your contacts at Soldered Engineering
-For any project-related questions, please reach out to our maintainer:
+For any project-related questions, please reach out to us here:
 
-Maintainer: Josip Šimun Kuči
+Soldered Engineering · https://engineering.soldered.com
 
-Email: josip@soldered.com
+E-mail: info@solderedelectronics.com
+
+Soldered Electronics d.o.o., Vinkovačka cesta 68, 31000 Osijek, Croatia
+
 
 ## Project start date
 Start date: August 2025
