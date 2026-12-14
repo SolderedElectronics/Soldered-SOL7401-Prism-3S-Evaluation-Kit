@@ -1,6 +1,6 @@
-# SOL7401 Prism 3S EVK
+# SOL7401 Prism™ 3S Evaluation Board (EVK)
 
-![SOL7401 Prism 3S EVK](Documents/SOL7401.png)
+![SOL7401 Prism™ 3S Evaluation Board (EVK)](Documents/SOL7401.png)
 
 ## Project overview
 The SOL7401 is an evaluation kit (EVK) for the E Ink Prism 3S multi-color electrophoretic display. The kit provides a convenient platform for developing products with E Ink Prism 3S technology. It includes firmware examples for driving an 8-inch segmented panel directly and over a CAN-FD bus network. Built around the STM32H523RET microcontroller and four IST7401D timing controller ICs.

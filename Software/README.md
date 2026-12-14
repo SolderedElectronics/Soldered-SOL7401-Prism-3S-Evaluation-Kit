@@ -1,6 +1,6 @@
 # Software
 
-This folder contains all firmware and software for the SOL7401 Prism 3S EVK, organised by version.
+This folder contains all firmware and software for the SOL7401 Prism™ 3S Evaluation Board (EVK), organised by version.
 
 > **Versioning policy:** Each release is isolated in its own subfolder (e.g., `v1.0.0/`). Once a version is released, **only a new version folder may be created for changes** - existing release folders must not be modified.
 

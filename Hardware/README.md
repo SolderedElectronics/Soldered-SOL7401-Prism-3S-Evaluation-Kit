@@ -1,6 +1,6 @@
 # Hardware
 
-PCB design files and schematics for the SOL7401 Prism 3S EVK.
+PCB design files and schematics for the SOL7401 Prism™ 3S Evaluation Board (EVK).
 
 ## Contents
 
@@ -39,7 +39,7 @@ Hardware/
 
 | Property | Value |
 |----------|-------|
-| Board name | SOL7401 Prism 3S EVK |
+| Board name | SOL7401 Prism™ 3S Evaluation Board (EVK) |
 | MCU | STM32H523RET (ARM Cortex-M33, 250 MHz) |
 | Display interface | IST7401D ×4 (bit-banged SPI, TIM15 timing) |
 | CAN | FDCAN2, 250 kbit/s, 5-pin JST-PH |

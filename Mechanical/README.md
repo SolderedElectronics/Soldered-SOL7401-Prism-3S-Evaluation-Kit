@@ -1,6 +1,6 @@
 # Mechanical
 
-Enclosure and mounting files for the SOL7401 Prism 3S EVK.
+Enclosure and mounting files for the SOL7401 Prism™ 3S Evaluation Board (EVK).
 
 ## Contents
 
